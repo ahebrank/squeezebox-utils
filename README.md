@@ -59,3 +59,57 @@ Run `watchpower -d` to see per-send debug output.
 Intended to be run on a cron, this script checks whether individual players have been idle (i.e., power on but stopped) for more than a certain number of minutes.  If so, the script triggers a power-off event for that player.
 
 (You're probably better off using Jason Holtzapple's helpful plugin PowerSave for this -- it will detect idle state from the server, and power off the player. Then `watchpower` above can trigger an external action.)
+
+## Running with systemd
+
+The `systemd/` directory contains unit files for running `watchpower` as a
+service and scheduling `watchidle` with a timer. `watchidle` exits after each
+check, so it should be run by the timer rather than kept running as a service.
+
+These scripts are legacy Python 2 programs. Install Python 2 and the
+dependencies they need before enabling the units; `watchidle` also needs the
+Python 2 `BeautifulSoup` module. They will not run unchanged with Python 3.
+
+The example units assume:
+
+* The scripts are installed in `/opt/squeezebox-utils`.
+* The service account is `pi`.
+* Python 2 is at `/usr/bin/python2`.
+
+Adjust the unit files before installation if your paths, account, or Python
+interpreter differ. `watchpower` also needs permission to use the LIRC socket.
+If the `pi` account does not have that permission, configure the appropriate
+LIRC group/access on your system or change `User=` in `watchpower.service`.
+
+Install the scripts and units:
+
+```sh
+sudo install -d /opt/squeezebox-utils
+sudo install -m 755 watchpower.py watchidle.py /opt/squeezebox-utils/
+sudo install -m 644 systemd/watchpower.service /etc/systemd/system/
+sudo install -m 644 systemd/watchidle.service /etc/systemd/system/
+sudo install -m 644 systemd/watchidle.timer /etc/systemd/system/
+```
+
+Before starting the units, configure the server hostname in each script:
+`watchpower.py` uses `SERVER_HOST` and port `9090`; `watchidle.py` uses the
+hostname passed to `SqueezeComm` and port `9000`.
+
+Then enable the power watcher and the idle-check timer:
+
+```sh
+sudo systemctl daemon-reload
+sudo systemctl enable --now watchpower.service watchidle.timer
+```
+
+Check their status and logs with:
+
+```sh
+systemctl status watchpower.service watchidle.timer
+journalctl -u watchpower.service -f
+journalctl -u watchidle.service
+```
+
+`watchidle` runs two minutes after boot and then every five minutes. Its
+`.playerstatus` state file is stored in the home directory of the account in
+`watchidle.service` (by default `/home/pi/.playerstatus`).

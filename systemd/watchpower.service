@@ -1,0 +1,15 @@
+[Unit]
+Description=Watch Squeezebox power and send LIRC commands
+Wants=network-online.target
+After=network-online.target lircd.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/opt/squeezebox-utils
+ExecStart=/usr/bin/python2 -u /opt/squeezebox-utils/watchpower.py
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

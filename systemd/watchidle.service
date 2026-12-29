@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for idle Squeezebox players
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=pi
+WorkingDirectory=/opt/squeezebox-utils
+ExecStart=/usr/bin/python2 /opt/squeezebox-utils/watchidle.py
