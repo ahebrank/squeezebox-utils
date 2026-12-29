@@ -17,7 +17,7 @@ REMOTE = "RC-666S"
 def log(message, debug_only=False):
   if debug_only and not DEBUG:
     return
-  print "[%s] %s" % (time.strftime('%Y-%m-%d %H:%M:%S'), message)
+  print("[%s] %s" % (time.strftime('%Y-%m-%d %H:%M:%S'), message))
 
 
 def get_mac():
@@ -51,8 +51,8 @@ def subscribe_squeezebox():
     s.setsockopt(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)
     s.settimeout(2)
     s.connect((SERVER_HOST, SERVER_PORT))
-    s.send("subscribe power\n")
-  except socket.error, e:
+    s.sendall(b"subscribe power\n")
+  except OSError as e:
     log("Unable to connect (%s); retrying in %d seconds" % (e, RESTART_DELAY))
     s.close()
     return
@@ -78,9 +78,9 @@ def subscribe_squeezebox():
             log("Lost socket connection; restarting in %d seconds" % RESTART_DELAY)
             return
           else:
-            match = regex.search(data)
+            match = regex.search(data.decode("utf-8", errors="replace"))
             if match is not None:
-              power_status = match.groups(1)[0]
+              power_status = match.group(1)
               log("Received power status: %s" % power_status, debug_only=True)
               if power_status == '1':
                 send_lirc('STANDBY_ON')
@@ -89,7 +89,7 @@ def subscribe_squeezebox():
             else:
               log("Received data with no matching power event: %r" % data,
                   debug_only=True)
-  except (socket.error, select.error), e:
+  except (OSError, select.error) as e:
     log("Socket error (%s); restarting in %d seconds" % (e, RESTART_DELAY))
   finally:
     s.close()
