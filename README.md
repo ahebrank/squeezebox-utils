@@ -45,11 +45,11 @@ The following circuit uses a PN2222A transistor to drive a 5 mm, 940 nm IR LED f
    include "lircd.conf.d/your-remote.conf"
    ```
 
-   Then restart `lircd` and check `irsend LIST "" ""`. For the tested Onkyo setup, the remote name is `ONKYO_RC-606S`; verify the remote profile and button names for your own equipment.
+   Then restart `lircd` and check `irsend LIST "" ""`. For the tested Onkyo setup, the remote name is `RC-666S`; verify the remote profile and button names for your own equipment.
 
    ```sh
-   irsend SEND_ONCE ONKYO_RC-606S KEY_POWER
-   irsend SEND_ONCE ONKYO_RC-606S KEY_SLEEP
+   irsend SEND_ONCE _RC-666S KEY_POWER
+   irsend SEND_ONCE RC-666S KEY_SLEEP
    ```
 
 Run `watchpower -d` to see per-send debug output.

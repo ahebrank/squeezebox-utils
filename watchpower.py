@@ -12,7 +12,7 @@ RECONNECT_INTERVAL = 300
 DEBUG = False
 
 IRSEND = "/usr/bin/irsend"
-REMOTE = "ONKYO_RC-606S"
+REMOTE = "RC-666S"
 
 def log(message, debug_only=False):
   if debug_only and not DEBUG:
@@ -83,9 +83,9 @@ def subscribe_squeezebox():
               power_status = match.groups(1)[0]
               log("Received power status: %s" % power_status, debug_only=True)
               if power_status == '1':
-                send_lirc('KEY_POWER')
+                send_lirc('STANDBY_ON')
               else:
-                send_lirc('KEY_SLEEP')
+                send_lirc('STANDBY_ON')
             else:
               log("Received data with no matching power event: %r" % data,
                   debug_only=True)
