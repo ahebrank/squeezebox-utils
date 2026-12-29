@@ -59,16 +59,18 @@ The `systemd/` directory contains a unit file for running `watchpower` as a
 service. The script targets Python 3.11 and has no third-party Python
 dependencies.
 
+For installing and configuring the Squeezelite player itself, see
+[SQUEEZELITE.md](SQUEEZELITE.md).
+
 The example units assume:
 
 * The script is installed in `/opt/squeezebox-utils`.
-* The service account is `pi`.
+* The service runs as `root` so it can access the LIRC socket.
 * Python 3.11 is at `/usr/bin/python`.
 
-Adjust the unit files before installation if your paths, account, or Python
-interpreter differ. `watchpower` also needs permission to use the LIRC socket.
-If the `pi` account does not have that permission, configure the appropriate
-LIRC group/access on your system or change `User=` in `watchpower.service`.
+Adjust the unit file before installation if your paths or Python interpreter
+differ. For a more restricted setup, change `User=` to a dedicated account
+with permission to access the LIRC socket.
 
 Install the script and unit:
 

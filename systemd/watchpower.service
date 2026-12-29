@@ -5,7 +5,7 @@ After=network-online.target lircd.service
 
 [Service]
 Type=simple
-User=pi
+User=root
 WorkingDirectory=/opt/squeezebox-utils
 ExecStart=/usr/bin/python -u /opt/squeezebox-utils/watchpower.py
 Restart=always
