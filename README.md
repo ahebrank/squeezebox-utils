@@ -83,6 +83,13 @@ sudo install -m 644 systemd/watchpower.service /etc/systemd/system/
 Before starting the service, configure the server hostname in `watchpower.py`
 (`SERVER_HOST`; the server CLI port is `9090`).
 
+On connection, `watchpower` queries LMS for the player's current power state
+and compares it with its saved expected amplifier state in
+`/var/lib/watchpower/amp_power`. On first run it assumes the amplifier is off.
+Because the IR command is a toggle and provides no feedback, manually changing
+the amplifier or a missed IR transmission can still leave the states out of
+sync.
+
 Then enable the power watcher:
 
 ```sh
