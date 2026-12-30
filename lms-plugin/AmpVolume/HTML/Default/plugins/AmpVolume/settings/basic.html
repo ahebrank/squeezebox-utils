@@ -1,0 +1,27 @@
+[% PROCESS settings/header.html %]
+
+[% WRAPPER settingSection %]
+	[% WRAPPER setting
+		title="PLUGIN_AMPVOLUME_TARGET_PLAYERS"
+		desc="PLUGIN_AMPVOLUME_TARGET_PLAYERS_DESC"
+	%]
+		[% IF ampPlayers.size %]
+			<div class="stdedit">
+				[% FOREACH player IN ampPlayers %]
+					<label style="display:block; margin:0.35em 0">
+						<input type="checkbox"
+							name="pref_targetPlayers"
+							value="[% player.id | html %]"
+							[% IF player.selected %]checked="checked"[% END %]>
+						[% player.name | html %]
+						[% IF player.model %]( [% player.model | html %] )[% END %]
+					</label>
+				[% END %]
+			</div>
+		[% ELSE %]
+			<p>[% "PLUGIN_AMPVOLUME_NO_PLAYERS" | string %]</p>
+		[% END %]
+	[% END %]
+[% END %]
+
+[% PROCESS settings/footer.html %]

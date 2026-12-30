@@ -53,6 +53,33 @@ The following circuit uses a PN2222A transistor to drive a 5 mm, 940 nm IR LED f
 
 Run `watchpower -d` to see per-send debug output.
 
+## LMS amplifier volume buttons
+
+The optional `lms-plugin/AmpVolume` plugin adds separate **A-** and **A+**
+buttons beside the regular volume controls on the Default skin's now-playing
+page. It also provides an **Amp Volume** page under the **Plugins** menu. These
+controls do not change the Squeezelite/LMS player volume. The plugin also adds
+amp up/down actions to iPeng's player-specific settings menu. Other controller
+apps will show those actions only if they support LMS plugin menu entries.
+
+The plugin registers an `ampvolume up|down` LMS command. `watchpower` listens
+for that command on its existing LMS CLI connection and sends one matching
+`VOLUME_UP` or `VOLUME_DOWN` IR command through LIRC. In LMS, open
+**Settings → Plugins → Amp Volume** and select the Squeezelite player connected
+to the IR Pi. Only selected players get the now-playing and iPeng controls.
+
+Install the plugin directory `lms-plugin/AmpVolume` in the LMS server's
+`Plugins` directory, then restart LMS. Install the updated `watchpower.py` on
+the IR Pi and restart its service:
+
+```sh
+sudo install -m 755 watchpower.py /opt/squeezebox-utils/
+sudo systemctl restart watchpower.service
+```
+
+The amp's volume is step-based and has no IR feedback, so the buttons send
+relative changes; LMS cannot display or verify the amplifier's actual level.
+
 ## Running with systemd
 
 The `systemd/` directory contains a unit file for running `watchpower` as a

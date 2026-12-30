@@ -1,5 +1,5 @@
 [Unit]
-Description=Watch Squeezebox power and send LIRC commands
+Description=Watch LMS power and amp-volume commands
 Wants=network-online.target
 After=network-online.target lircd.service
 

@@ -94,11 +94,13 @@ def sync_amp(power_status, expected_power):
 
 def subscribe_squeezebox():
   """
-  open a socket to the server, watch the power status of the players
+  open a socket to the server and watch player power and amp-volume commands
   """
   mac = get_mac()
   power_pat = r'^%s power ([10])$' % re.escape(mac)
-  regex = re.compile(power_pat)
+  power_regex = re.compile(power_pat)
+  amp_volume_pat = r'^%s ampvolume (up|down)$' % re.escape(mac)
+  amp_volume_regex = re.compile(amp_volume_pat)
   expected_power = load_expected_power()
 
   s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -107,7 +109,7 @@ def subscribe_squeezebox():
     s.setsockopt(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)
     s.settimeout(2)
     s.connect((SERVER_HOST, SERVER_PORT))
-    s.sendall(b"subscribe power\n")
+    s.sendall(b"subscribe power,ampvolume\n")
     s.sendall(("%s power ?\n" % mac).encode("ascii"))
   except OSError as e:
     log("Unable to connect (%s); retrying in %d seconds" % (e, RESTART_DELAY))
@@ -145,13 +147,20 @@ def subscribe_squeezebox():
             buffer += data.decode("utf-8", errors="replace")
             while "\n" in buffer:
               line, buffer = buffer.split("\n", 1)
-              match = regex.match(line.strip())
-              if match is not None:
-                power_status = match.group(1)
+              line = line.strip()
+              power_match = power_regex.match(line)
+              amp_volume_match = amp_volume_regex.match(line)
+              if power_match is not None:
+                power_status = power_match.group(1)
                 received_power_status = True
                 log("Received power status: %s" % power_status,
                     debug_only=True)
                 expected_power = sync_amp(power_status, expected_power)
+              elif amp_volume_match is not None:
+                ir_command = ("VOLUME_UP" if amp_volume_match.group(1) == "up"
+                              else "VOLUME_DOWN")
+                log("Received amp volume command: %s" % ir_command)
+                send_lirc(ir_command)
               else:
                 log("Received data with no matching power event: %r" % line,
                     debug_only=True)

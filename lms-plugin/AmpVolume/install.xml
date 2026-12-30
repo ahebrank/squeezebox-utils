@@ -1,0 +1,9 @@
+<?xml version="1.0" standalone="yes"?>
+<extension>
+	<name>PLUGIN_AMPVOLUME</name>
+	<module>Plugins::AmpVolume::Plugin</module>
+	<version>1.0</version>
+	<description>Adds separate amplifier volume buttons to the LMS web interface and iPeng player settings.</description>
+	<creator>Squeezebox Utilities</creator>
+	<defaultState>enabled</defaultState>
+</extension>

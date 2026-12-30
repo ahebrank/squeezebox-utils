@@ -1,0 +1,59 @@
+[% PROCESS pageheader.html %]
+
+<div class="amp-volume-controls">
+	<h2>Amplifier volume</h2>
+	[% IF ampPlayerIsTarget %]
+		<p>Selected player: [% ampPlayerName | html %]</p>
+		<p>These controls adjust the amplifier only; the LMS player volume is unchanged.</p>
+		<div>
+			<button type="button" id="amp-volume-down">Volume −</button>
+			<button type="button" id="amp-volume-up">Volume +</button>
+		</div>
+		<p id="amp-volume-result" role="status" aria-live="polite"></p>
+	[% ELSE %]
+		<p>Amplifier controls are not enabled for this player. Select it in the Amp Volume plugin settings.</p>
+	[% END %]
+</div>
+
+[% IF ampPlayerIsTarget %]
+<script>
+(function () {
+	const playerId = "[% ampPlayerId | html %]";
+	const result = document.getElementById("amp-volume-result");
+	const buttons = [
+		document.getElementById("amp-volume-down"),
+		document.getElementById("amp-volume-up")
+	];
+
+	async function sendAmpCommand(direction) {
+		buttons.forEach((button) => { button.disabled = true; });
+		result.textContent = "Sending…";
+
+		const query = new URLSearchParams({
+			p0: "ampvolume",
+			p1: direction,
+			player: playerId
+		});
+
+		try {
+			const response = await fetch("status.html?" + query.toString(), {
+				headers: { "X-Requested-With": "XMLHttpRequest" }
+			});
+			if (!response.ok) {
+				throw new Error("LMS returned HTTP " + response.status);
+			}
+			result.textContent = "Amp volume " + direction + " command sent.";
+		} catch (error) {
+			result.textContent = "Could not send command: " + error.message;
+		} finally {
+			buttons.forEach((button) => { button.disabled = false; });
+		}
+	}
+
+	buttons[0].addEventListener("click", () => sendAmpCommand("down"));
+	buttons[1].addEventListener("click", () => sendAmpCommand("up"));
+})();
+</script>
+[% END %]
+
+[% PROCESS pagefooter.html %]
