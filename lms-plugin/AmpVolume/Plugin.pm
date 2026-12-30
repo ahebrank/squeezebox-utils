@@ -12,7 +12,6 @@ use Slim::Web::HTTP;
 use Slim::Web::Pages;
 
 my $prefs = preferences('plugin.ampvolume');
-my $statusHeaderHandler;
 my $jiveMainMenu;
 
 sub getDisplayName {
@@ -51,16 +50,6 @@ sub refreshAmpMenus {
 }
 
 sub webPages {
-	my $statusHeaderPattern = qr/^status_header\.(?:htm|xml)/;
-
-	$statusHeaderHandler = Slim::Web::Pages->getPageFunction('status_header.html');
-	if ($statusHeaderHandler) {
-		Slim::Web::Pages->addPageFunction(
-			$statusHeaderPattern,
-			\&statusHeaderWithAmpButtons
-		);
-	}
-
 	Slim::Web::Pages->addPageFunction(
 		'plugins/AmpVolume/index.html',
 		\&webHandler
@@ -70,73 +59,6 @@ sub webPages {
 		{'PLUGIN_AMPVOLUME' => 'plugins/AmpVolume/index.html'}
 	);
 	Slim::Web::HTTP::CSRF->protectCommand('ampvolume', ['up', 'down']);
-}
-
-sub statusHeaderWithAmpButtons {
-	my ($client) = @_;
-	my $html = $statusHeaderHandler->(@_);
-	return $html unless defined $html;
-	return $html unless isTargetPlayer($client);
-
-	my $isScalarRef = ref($html) eq 'SCALAR';
-	my $content = $isScalarRef ? $$html : $html;
-
-	my $ampButtons = <<'HTML';
-<script type="text/javascript">
-(function () {
-	function addAmpVolumeButtons() {
-		var volumeDown = document.getElementById("ctrlVolumeDown");
-		var volumeUp = document.getElementById("ctrlVolumeUp");
-		if (!volumeDown || !volumeUp || document.getElementById("ampVolumeUp")) {
-			return;
-		}
-
-		function createButton(id, label, direction) {
-			var cell = document.createElement("td");
-			var button = document.createElement("button");
-			button.type = "button";
-			button.id = id;
-			button.className = "x-btn-text";
-			button.textContent = label;
-			button.title = direction === "up" ?
-				"Amplifier volume up" : "Amplifier volume down";
-			button.setAttribute("aria-label", button.title);
-			button.style.padding = "0 4px";
-			button.addEventListener("click", function () {
-				var query = new URLSearchParams({
-					p0: "ampvolume",
-					p1: direction,
-					player: playerid
-				});
-				fetch("status.html?" + query.toString(), {
-					headers: { "X-Requested-With": "XMLHttpRequest" }
-				});
-			});
-			cell.appendChild(button);
-			return cell;
-		}
-
-		volumeDown.parentNode.insertBefore(
-			createButton("ampVolumeDown", "A-", "down"), volumeDown);
-		volumeUp.parentNode.insertBefore(
-			createButton("ampVolumeUp", "A+", "up"), volumeUp.nextSibling);
-	}
-
-	if (window.Ext && Ext.onReady) {
-		Ext.onReady(addAmpVolumeButtons);
-	} else {
-		addAmpVolumeButtons();
-	}
-})();
-</script>
-HTML
-
-	if ($content =~ s!</body>!$ampButtons</body>!i) {
-		return $isScalarRef ? \$content : $content;
-	}
-
-	$content .= $ampButtons;
-	return $isScalarRef ? \$content : $content;
 }
 
 sub mainMenuWithAmpVolume {

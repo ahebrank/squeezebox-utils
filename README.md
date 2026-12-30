@@ -55,18 +55,17 @@ Run `watchpower -d` to see per-send debug output.
 
 ## LMS amplifier volume buttons
 
-The optional `lms-plugin/AmpVolume` plugin adds separate **A-** and **A+**
-buttons beside the regular volume controls on the Default skin's now-playing
-page. It also provides an **Amp Volume** page under the **Plugins** menu. These
-controls do not change the Squeezelite/LMS player volume. The plugin also adds
-amp up/down actions to iPeng's player-specific settings menu. Other controller
-apps will show those actions only if they support LMS plugin menu entries.
+The optional `lms-plugin/AmpVolume` plugin provides an **Amp Volume** page under
+the LMS web interface's **Plugins** menu and amp up/down actions in iPeng's
+player-specific settings menu. These controls do not change the Squeezelite/LMS
+player volume. Other controller apps will show the actions only if they support
+LMS plugin menu entries.
 
 The plugin registers an `ampvolume up|down` LMS command. `watchpower` listens
 for that command on its existing LMS CLI connection and sends one matching
 `VOLUME_UP` or `VOLUME_DOWN` IR command through LIRC. In LMS, open
 **Settings → Plugins → Amp Volume** and select the Squeezelite player connected
-to the IR Pi. Only selected players get the now-playing and iPeng controls.
+to the IR Pi. Only selected players get the web page and iPeng controls.
 
 Install the plugin directory `lms-plugin/AmpVolume` in the LMS server's
 `Plugins` directory, then restart LMS. Install the updated `watchpower.py` on

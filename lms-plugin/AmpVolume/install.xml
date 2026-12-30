@@ -6,6 +6,7 @@
 	<version>1.0</version>
 	<description>Adds separate amplifier volume buttons to the LMS web interface and iPeng player settings.</description>
 	<creator>Squeezebox Utilities</creator>
+	<icon>plugins/AmpVolume/html/images/icon.png</icon>
 	<optionsURL>plugins/AmpVolume/settings/basic.html</optionsURL>
 	<targetApplication>
 		<id>Squeezebox Server</id>

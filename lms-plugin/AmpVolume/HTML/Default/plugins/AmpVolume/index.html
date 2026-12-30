@@ -6,7 +6,7 @@
 		<p>Selected player: [% ampPlayerName | html %]</p>
 		<p>These controls adjust the amplifier only; the LMS player volume is unchanged.</p>
 		<div>
-			<button type="button" id="amp-volume-down">Volume −</button>
+			<button type="button" id="amp-volume-down">Volume -</button>
 			<button type="button" id="amp-volume-up">Volume +</button>
 		</div>
 		<p id="amp-volume-result" role="status" aria-live="polite"></p>
@@ -36,7 +36,7 @@
 		});
 
 		try {
-			const response = await fetch("status.html?" + query.toString(), {
+			const response = await fetch("[% webroot | html %]status.html?" + query.toString(), {
 				headers: { "X-Requested-With": "XMLHttpRequest" }
 			});
 			if (!response.ok) {
