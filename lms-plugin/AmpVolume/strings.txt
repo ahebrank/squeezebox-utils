@@ -1,15 +1,10 @@
 PLUGIN_AMPVOLUME
-	EN
-		Amp Volume
+	EN	Amp Volume
 PLUGIN_AMPVOLUME_SETTINGS
-	EN
-		Amp Volume
+	EN	Amp Volume
 PLUGIN_AMPVOLUME_TARGET_PLAYERS
-	EN
-		Players to control
+	EN	Players to control
 PLUGIN_AMPVOLUME_TARGET_PLAYERS_DESC
-	EN
-		Select the LMS player or players connected to the IR transmitter. Only selected players get the amplifier volume controls.
+	EN	Select the LMS player or players connected to the IR transmitter. Only selected players get the amplifier volume controls.
 PLUGIN_AMPVOLUME_NO_PLAYERS
-	EN
-		No players are currently connected to LMS.
+	EN	No players are currently connected to LMS.
