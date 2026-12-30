@@ -51,6 +51,10 @@ The following circuit uses a PN2222A transistor to drive a 5 mm, 940 nm IR LED f
    irsend SEND_ONCE RC-666S STANDBY_ON
    ```
 
+   See [LIRC-RECORDING.md](LIRC-RECORDING.md) for recording a remote with
+   `irrecord`. Recording requires an IR receiver; the transmit-only
+   `gpio-ir-tx` setup cannot capture signals.
+
 Run `watchpower -d` to see per-send debug output.
 
 ## LMS amplifier volume buttons
