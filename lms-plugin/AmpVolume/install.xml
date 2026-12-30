@@ -1,14 +1,15 @@
 <?xml version="1.0" standalone="yes"?>
 <extension>
+	<id>2cdcdf6b-9bcb-4b03-a36b-0f6ecf5d5638</id>
 	<name>PLUGIN_AMPVOLUME</name>
 	<module>Plugins::AmpVolume::Plugin</module>
 	<version>1.0</version>
 	<description>Adds separate amplifier volume buttons to the LMS web interface and iPeng player settings.</description>
 	<creator>Squeezebox Utilities</creator>
 	<targetApplication>
-		<id>SqueezeCenter</id>
+		<id>Squeezebox Server</id>
 		<minVersion>8.3.1</minVersion>
-		<maxVersion></maxVersion>
+		<maxVersion>*</maxVersion>
 	</targetApplication>
 	<type>2</type>
 	<defaultState>enabled</defaultState>
